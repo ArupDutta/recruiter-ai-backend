@@ -1,7 +1,48 @@
 [project]
 name = "recruiter-ai-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI Recruiting Platform Backend"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = []
+requires-python = ">=3.10,<3.11"
+
+authors = [
+    { name = "Arup Dutta" }
+]
+
+dependencies = [
+    "alembic>=1.16,<1.17",
+    "asyncpg>=0.30,<0.31",
+    "fastapi>=0.115,<0.116",
+    "langchain>=0.3,<0.4",
+    "langgraph>=0.5,<0.6",
+    "openai>=1.90,<2",
+    "pgvector>=0.4,<0.5",
+    "psycopg[binary]>=3.2,<3.3",
+    "pydantic>=2.11,<2.12",
+    "pydantic-settings>=2.10,<2.11",
+    "python-dotenv>=1.1,<2",
+    "python-multipart>=0.0.20,<0.0.21",
+    "sqlalchemy>=2.0,<2.1",
+    "structlog>=25,<26",
+    "uvicorn[standard]>=0.34,<0.35",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25,<26",
+    "httpx>=0.28,<0.29",
+    "pytest>=8.4,<9",
+    "pytest-asyncio>=1.0,<2",
+    "ruff>=0.12,<0.13",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
